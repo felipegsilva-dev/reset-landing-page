@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RESET — Saúde Mental na Educação</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --purple: #BC63FF;
+    --purple-dim: #9B3DDB;
+    --teal: #2ECC71;
+    --navy: #0D1B3E;
+    --navy-mid: #112352;
+    --white: #FFFFFF;
+    --off-white: #F0F4FF;
+    --muted: rgba(255,255,255,0.55);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* Limita largura do conteúdo em telas grandes */
+  .inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 60px;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(13,27,62,0.8);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(188,99,255,0.12);
+  }
+  .nav-inner {
+    max-width: 1200px; margin: 0 auto; padding: 16px 60px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700; font-size: 1.3rem; letter-spacing: 0.18em;
+  }
+  .nav-logo span { color: var(--purple); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--muted);
+    font-size: 0.9rem; font-weight: 500; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta {
+    background: var(--purple); color: #fff; border: none; cursor: pointer;
+    padding: 10px 26px; border-radius: 100px;
+    font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.9rem;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: var(--purple-dim); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero-wrap {
+    background: var(--navy);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-wrap::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 70% at 75% 50%, rgba(188,99,255,0.14) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .hero {
+    max-width: 1200px; margin: 0 auto; padding: 0 60px;
+    min-height: 100vh; max-height: 860px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 40px;
+    padding-top: 80px;
+    position: relative; z-index: 1;
+  }
+  .hero-content { max-width: 520px; }
+
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(188,99,255,0.12);
+    border: 1px solid rgba(188,99,255,0.3);
+    border-radius: 100px; padding: 6px 16px;
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.1em;
+    color: var(--purple); margin-bottom: 24px; text-transform: uppercase;
+  }
+  .hero-eyebrow::before {
+    content: ''; width: 7px; height: 7px;
+    background: var(--purple); border-radius: 50%;
+    animation: blink 1.6s ease-in-out infinite;
+  }
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+
+  .hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2.4rem, 3.4vw, 3.6rem);
+    font-weight: 700; line-height: 1.1; margin-bottom: 20px;
+  }
+  .hero h1 em { font-style: normal; color: var(--purple); }
+
+  .hero p {
+    font-size: 1rem; line-height: 1.75; color: var(--muted);
+    margin-bottom: 30px; max-width: 460px;
+  }
+
+  .hero-tags {
+    display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 36px;
+  }
+  .tag {
+    padding: 7px 18px; border-radius: 100px; font-size: 0.82rem; font-weight: 500;
+    border: 1px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.7);
+  }
+
+  .hero-actions { display: flex; gap: 16px; align-items: center; }
+  .btn-primary {
+    background: var(--purple); color: #fff; border: none; cursor: pointer;
+    padding: 14px 32px; border-radius: 100px;
+    font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.95rem;
+    transition: all 0.2s; box-shadow: 0 0 36px rgba(188,99,255,0.35);
+  }
+  .btn-primary:hover { background: var(--purple-dim); transform: translateY(-2px); }
+  .btn-ghost {
+    background: transparent; color: var(--muted); border: none; cursor: pointer;
+    padding: 14px 16px; font-size: 0.9rem;
+    display: flex; align-items: center; gap: 8px; transition: color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--white); }
+  .btn-ghost svg { transition: transform 0.2s; }
+  .btn-ghost:hover svg { transform: translateX(3px); }
+
+  /* ── HERO VISUAL ── */
+  .hero-visual {
+    flex-shrink: 0; position: relative;
+    width: 380px; height: 380px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .pulse-rings { position: absolute; width: 100%; height: 100%; }
+  .pulse-ring {
+    position: absolute; border-radius: 50%;
+    border: 1px solid rgba(188,99,255,0.2);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulse-expand 3s ease-out infinite;
+  }
+  .pulse-ring:nth-child(1) { width: 180px; height: 180px; animation-delay: 0s; }
+  .pulse-ring:nth-child(2) { width: 280px; height: 280px; animation-delay: 0.8s; }
+  .pulse-ring:nth-child(3) { width: 370px; height: 370px; animation-delay: 1.6s; }
+  @keyframes pulse-expand {
+    0% { opacity: 0.6; transform: translate(-50%, -50%) scale(0.85); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(1.1); }
+  }
+  .brain-card {
+    position: relative; z-index: 2;
+    width: 180px; height: 180px;
+    background: var(--navy-mid);
+    border: 1px solid rgba(188,99,255,0.25); border-radius: 32px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 70px rgba(188,99,255,0.2), 0 20px 50px rgba(0,0,0,0.4);
+  }
+  .brain-icon { font-size: 4.5rem; filter: drop-shadow(0 0 18px rgba(188,99,255,0.6)); }
+
+  .chip {
+    position: absolute; z-index: 3;
+    background: rgba(17,35,82,0.95);
+    border: 1px solid rgba(188,99,255,0.2);
+    backdrop-filter: blur(8px); border-radius: 14px;
+    padding: 10px 16px; font-size: 0.78rem; white-space: nowrap;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  }
+  .chip-label { color: var(--muted); font-size: 0.7rem; display: block; margin-bottom: 2px; }
+  .chip-value { font-family: 'Space Grotesk', sans-serif; font-weight: 700; }
+  .chip-value.up { color: var(--teal); }
+  .chip-value.alert { color: #FF6B6B; }
+  .chip-1 { top: 24px; right: 0; animation: float 4s ease-in-out infinite; }
+  .chip-2 { bottom: 60px; right: -16px; animation: float 4s ease-in-out infinite 1s; }
+  .chip-3 { bottom: 16px; left: 0; animation: float 4s ease-in-out infinite 2s; }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); }
+  }
+
+  /* ── WAVE ── */
+  .wave { display: block; width: 100%; line-height: 0; }
+
+  /* ── CONTEXT ── */
+  .section-context {
+    background: var(--off-white); color: var(--navy);
+    padding: 80px 0;
+  }
+  .section-context .inner { }
+
+  .section-label {
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--purple-dim); margin-bottom: 12px;
+  }
+
+  .section-context h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.8rem, 2.8vw, 2.4rem);
+    font-weight: 700; color: var(--navy);
+    max-width: 560px; margin-bottom: 48px; line-height: 1.25;
+  }
+
+  .stats-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  }
+  .stat-card {
+    background: var(--white); border-radius: 24px; padding: 32px 28px;
+    position: relative; overflow: hidden;
+    box-shadow: 0 4px 20px rgba(13,27,62,0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .stat-card:hover { transform: translateY(-6px); box-shadow: 0 12px 36px rgba(13,27,62,0.14); }
+  .stat-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 4px;
+  }
+  .stat-card.orange::before { background: #F4845F; }
+  .stat-card.blue::before { background: #4AB0E2; }
+  .stat-card.teal::before { background: var(--teal); }
+  .stat-icon { font-size: 1.8rem; margin-bottom: 16px; display: block; }
+  .stat-number {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2.6rem, 4vw, 3.6rem);
+    font-weight: 700; line-height: 1; margin-bottom: 12px; display: block;
+  }
+  .stat-card.orange .stat-number { color: #F4845F; }
+  .stat-card.blue .stat-number { color: #4AB0E2; }
+  .stat-card.teal .stat-number { color: var(--teal); }
+  .stat-desc { font-size: 0.9rem; line-height: 1.6; color: #5A6A8A; }
+  .stat-source { font-size: 0.72rem; color: #AAB4C8; margin-top: 14px; font-style: italic; }
+
+  /* ── SOLUTION ── */
+  .section-solution { background: var(--navy); padding: 80px 0; }
+
+  .section-solution .section-label { color: var(--purple); }
+  .section-solution h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.8rem, 2.8vw, 2.4rem);
+    font-weight: 700; max-width: 480px; margin-bottom: 14px; line-height: 1.2;
+  }
+  .section-solution > .inner > p {
+    color: var(--muted); font-size: 1rem;
+    max-width: 500px; line-height: 1.75; margin-bottom: 52px;
+  }
+
+  .solution-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .sol-card {
+    background: var(--navy-mid);
+    border: 1px solid rgba(188,99,255,0.12);
+    border-radius: 24px; padding: 32px;
+    transition: border-color 0.3s, transform 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .sol-card:hover { border-color: rgba(188,99,255,0.4); transform: translateY(-4px); }
+  .sol-icon {
+    width: 48px; height: 48px; background: rgba(188,99,255,0.12);
+    border-radius: 14px; display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; margin-bottom: 18px;
+  }
+  .sol-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.05rem; font-weight: 600; margin-bottom: 8px;
+  }
+  .sol-card p { font-size: 0.88rem; line-height: 1.65; color: var(--muted); }
+
+  .sol-card.wide {
+    grid-column: span 2;
+    display: flex; align-items: center; gap: 36px;
+    background: linear-gradient(135deg, rgba(188,99,255,0.1) 0%, rgba(17,35,82,0.8) 60%);
+    border-color: rgba(188,99,255,0.25);
+  }
+  .sol-card.wide .sol-quote {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.3rem; font-weight: 600; line-height: 1.4; flex: 1;
+  }
+  .sol-card.wide .sol-quote span { color: var(--purple); }
+
+  /* ── FOOTER ── */
+  footer { background: var(--navy-mid); border-top: 1px solid rgba(188,99,255,0.1); }
+  .footer-inner {
+    max-width: 1200px; margin: 0 auto; padding: 44px 60px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-logo {
+    font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+    font-size: 1.3rem; letter-spacing: 0.18em;
+  }
+  .footer-logo span { color: var(--purple); }
+  .footer-info { text-align: center; font-size: 0.85rem; color: var(--muted); line-height: 1.8; }
+  .footer-info a { color: var(--teal); text-decoration: none; }
+  .footer-badge { display: flex; gap: 8px; }
+  .badge {
+    padding: 6px 14px; border-radius: 100px; font-size: 0.75rem; font-weight: 500;
+    border: 1px solid rgba(255,255,255,0.12); color: rgba(255,255,255,0.5);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .inner, .nav-inner, .footer-inner { padding: 0 24px; }
+    .nav-links { display: none; }
+    .hero { flex-direction: column; padding: 100px 24px 50px; max-height: none; text-align: center; }
+    .hero-actions, .hero-tags { justify-content: center; }
+    .hero-visual { width: 260px; height: 260px; }
+    .brain-card { width: 130px; height: 130px; }
+    .brain-icon { font-size: 3rem; }
+    .stats-grid, .solution-grid { grid-template-columns: 1fr; }
+    .sol-card.wide { flex-direction: column; gap: 20px; }
+    .footer-inner { flex-direction: column; gap: 24px; text-align: center; padding: 36px 24px; }
+    .section-context, .section-solution { padding: 60px 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">R<span>E</span>SET</div>
+    <ul class="nav-links">
+      <li><a href="#contexto">O Problema</a></li>
+      <li><a href="#solucao">A Solução</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+    <button class="nav-cta">Fale com a gente</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero-wrap">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-eyebrow">Saúde Mental na Educação</div>
+      <h1>Reconecte alunos ao <em>bem-estar</em> emocional</h1>
+      <p>Uma plataforma integrada que une tecnologia, psicologia e educação — monitorando o clima emocional da escola em tempo real e conectando alunos ao cuidado que precisam.</p>
+      <div class="hero-tags">
+        <span class="tag">📱 App do Aluno</span>
+        <span class="tag">🧠 Psicólogos Profissionais</span>
+        <span class="tag">📊 Dashboard Escolar</span>
+      </div>
+      <div class="hero-actions">
+        <button class="btn-primary">Conhecer a plataforma</button>
+        <button class="btn-ghost">
+          Ver dados
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="pulse-rings">
+        <div class="pulse-ring"></div>
+        <div class="pulse-ring"></div>
+        <div class="pulse-ring"></div>
+      </div>
+      <div class="brain-card">
+        <span class="brain-icon">🧠</span>
+      </div>
+      <div class="chip chip-1">
+        <span class="chip-label">Bem-estar hoje</span>
+        <span class="chip-value up">↑ 78% positivo</span>
+      </div>
+      <div class="chip chip-2">
+        <span class="chip-label">Alertas ativos</span>
+        <span class="chip-value alert">3 alunos</span>
+      </div>
+      <div class="chip chip-3">
+        <span class="chip-label">Sessões este mês</span>
+        <span class="chip-value">142 atend.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WAVE -->
+<svg class="wave" viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="background:var(--navy)">
+  <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="#F0F4FF"/>
+</svg>
+
+<!-- CONTEXTO -->
+<section class="section-context" id="contexto">
+  <div class="inner">
+    <div class="section-label">O problema</div>
+    <h2>A crise silenciosa nas escolas brasileiras</h2>
+    <div class="stats-grid">
+      <div class="stat-card orange">
+        <span class="stat-icon">🧠</span>
+        <span class="stat-number" data-target="42.9" data-suffix="%">0%</span>
+        <p class="stat-desc">dos estudantes relatam sintomas de ansiedade ou estresse crônico</p>
+        <p class="stat-source">Fonte: IBGE</p>
+      </div>
+      <div class="stat-card blue">
+        <span class="stat-icon">👥</span>
+        <span class="stat-number">3:10</span>
+        <p class="stat-desc">alunos entre 13 e 17 anos afirmam que se sentem tristes com frequência</p>
+        <p class="stat-source">Fonte: Agência Brasil</p>
+      </div>
+      <div class="stat-card teal">
+        <span class="stat-icon">💙</span>
+        <span class="stat-number" data-target="18.5" data-suffix="%">0%</span>
+        <p class="stat-desc">dos alunos já pensaram em suicídio — a maioria nunca foi identificada pela escola</p>
+        <p class="stat-source">Fonte: IBGE</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAVE -->
+<svg class="wave" viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="background:#F0F4FF">
+  <path d="M0,30 C360,0 1080,60 1440,30 L1440,60 L0,60 Z" fill="#0D1B3E"/>
+</svg>
+
+<!-- SOLUÇÃO -->
+<section class="section-solution" id="solucao">
+  <div class="inner">
+    <div class="section-label">A solução</div>
+    <h2>Uma plataforma para cada parte do ecossistema escolar</h2>
+    <p>O RESET conecta alunos, psicólogos e gestores numa única solução — identificando riscos antes que virem crises e embasando decisões com dados reais.</p>
+    <div class="solution-grid">
+      <div class="sol-card wide">
+        <div class="sol-quote">
+          "Por que a tecnologia conecta pessoas ao mundo inteiro, mas ainda não conecta alunos ao <span>cuidado que eles precisam</span>?"
+        </div>
+        <div style="flex-shrink:0; text-align:center;">
+          <div style="font-size:3rem; filter:drop-shadow(0 0 18px rgba(188,99,255,0.5))">🧠</div>
+          <p style="font-size:0.75rem; color:rgba(255,255,255,0.35); margin-top:8px; font-style:italic;">RESET, 2025</p>
+        </div>
+      </div>
+      <div class="sol-card">
+        <div class="sol-icon">📱</div>
+        <h3>App do Aluno</h3>
+        <p>Check-in emocional diário, conteúdo de apoio e agendamento de sessões com psicólogos — tudo no celular.</p>
+      </div>
+      <div class="sol-card">
+        <div class="sol-icon">🩺</div>
+        <h3>Dashboard do Psicólogo</h3>
+        <p>Histórico de humor, priorização de casos críticos e agenda de atendimentos numa interface clara e eficiente.</p>
+      </div>
+      <div class="sol-card">
+        <div class="sol-icon">📊</div>
+        <h3>Painel Institucional</h3>
+        <p>Visão agregada do clima emocional da escola: tendências, alertas e relatórios para a gestão tomar decisões.</p>
+      </div>
+      <div class="sol-card">
+        <div class="sol-icon">🎯</div>
+        <h3>Foco em Prevenção</h3>
+        <p>Identificação precoce de risco emocional antes que problemas isolados se tornem crises — com menos custo e mais impacto.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contato">
+  <div class="footer-inner">
+    <div class="footer-logo">R<span>E</span>SET</div>
+    <div class="footer-info">
+      <p><a href="mailto:contato@reset.edu.br">contato@reset.edu.br</a></p>
+      <p>reset.edu.br</p>
+      <p style="margin-top:8px; font-size:0.75rem; opacity:0.45;">© 2025 RESET — Saúde Mental na Educação</p>
+    </div>
+    <div class="footer-badge">
+      <span class="badge">Tecnologia</span>
+      <span class="badge">Psicologia</span>
+      <span class="badge">Educação</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function animateCounter(el) {
+    const target = parseFloat(el.dataset.target);
+    const suffix = el.dataset.suffix || '';
+    const duration = 1800;
+    const start = performance.now();
+    function update(now) {
+      const progress = Math.min((now - start) / duration, 1);
+      const ease = 1 - Math.pow(1 - progress, 3);
+      el.textContent = (target * ease).toFixed(1) + suffix;
+      if (progress < 1) requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);
+  }
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && entry.target.dataset.target) {
+        animateCounter(entry.target);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.4 });
+  document.querySelectorAll('.stat-number[data-target]').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
